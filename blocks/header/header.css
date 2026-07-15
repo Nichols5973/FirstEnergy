@@ -12,6 +12,7 @@ header nav {
   display: block;
   margin: 0 auto;
   font-family: var(--body-font-family);
+  background-color: #fff;
 }
 
 header nav[aria-expanded] { display: block; }
@@ -61,10 +62,6 @@ header nav .nav-utility a.nav-utility-cta:hover {
 }
 
 /* ---- Brand + main menu row (row 2, white) ---- */
-header nav {
-  background-color: #fff;
-  display: block;
-}
 
 /* Row 2: brand (logo) floats left, main menu fills the rest — one visual row */
 header nav .nav-brand {
@@ -93,7 +90,11 @@ header nav .nav-main {
   border-bottom: 1px solid #eee;
 }
 
-header nav::after { content: ''; display: table; clear: both; }
+header nav::after {
+  content: '';
+  display: table;
+  clear: both;
+}
 
 header nav .nav-main ul {
   list-style: none;
@@ -104,7 +105,11 @@ header nav .nav-main ul {
   gap: 32px;
 }
 
-header nav .nav-main > .default-content-wrapper { width: 100%; display: flex; justify-content: flex-end; }
+header nav .nav-main > .default-content-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
 
 header nav .nav-main .nav-menu-item { position: static; }
 
@@ -147,6 +152,7 @@ header nav .nav-menu-item > ul li {
   margin-bottom: 12px;
 }
 
+/* stylelint-disable-next-line no-descending-specificity */
 header nav .nav-menu-item > ul a {
   color: var(--text-color);
   text-decoration: none;
@@ -216,9 +222,26 @@ header nav .nav-hamburger { display: none; }
   header nav .nav-hamburger-icon::before { top: -6px; }
   header nav .nav-hamburger-icon::after { top: 6px; }
 
-  header nav .nav-main { margin-top: 0; flex-direction: column; align-items: stretch; }
-  header nav .nav-main > ul { flex-direction: column; align-items: stretch; gap: 0; width: 100%; }
+  header nav .nav-main {
+    margin-top: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  header nav .nav-main > ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+  }
+
   header nav[aria-expanded="false"] .nav-main,
   header nav[aria-expanded="false"] .nav-utility { display: none; }
-  header nav .nav-menu-item > ul { position: static; columns: 1; box-shadow: none; padding: 8px 16px; }
+
+  header nav .nav-menu-item > ul {
+    position: static;
+    columns: 1;
+    box-shadow: none;
+    padding: 8px 16px;
+  }
 }

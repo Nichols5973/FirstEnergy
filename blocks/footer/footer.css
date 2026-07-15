@@ -125,6 +125,7 @@ footer .footer-legal ul {
   gap: 8px 20px;
 }
 
+/* stylelint-disable-next-line no-descending-specificity */
 footer .footer-legal a {
   color: rgb(255 255 255 / 85%);
   font-size: 14px;

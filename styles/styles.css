@@ -106,7 +106,11 @@ h2 {
   margin-bottom: 24px;
 }
 
-h3 { font-size: var(--heading-font-size-l); line-height: 1.18; }
+h3 {
+  font-size: var(--heading-font-size-l);
+  line-height: 1.18;
+}
+
 h4 { font-size: var(--heading-font-size-m); }
 h5 { font-size: var(--heading-font-size-s); }
 h6 { font-size: var(--heading-font-size-xs); }
@@ -155,24 +159,6 @@ a:any-link {
 a:hover {
   color: var(--link-hover-color);
   text-decoration: underline;
-}
-
-/* EDS button reset — source renders inline text links, not pill buttons */
-main .button-container {
-  display: inline;
-}
-
-main a.button:any-link {
-  background: none;
-  border: none;
-  border-radius: 0;
-  color: var(--link-color);
-  font-size: inherit;
-  font-weight: inherit;
-  padding: 0;
-  margin: 0;
-  text-decoration: underline;
-  white-space: normal;
 }
 
 /* buttons */
@@ -286,6 +272,24 @@ button.button.accent:disabled:focus-visible {
   background-color: var(--light-color);
   border-color: var(--light-color);
   color: var(--dark-color);
+}
+
+/* EDS button reset — source renders inline text links, not pill buttons */
+main .button-container {
+  display: inline;
+}
+
+main a.button:any-link {
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--link-color);
+  font-size: inherit;
+  font-weight: inherit;
+  padding: 0;
+  margin: 0;
+  text-decoration: underline;
+  white-space: normal;
 }
 
 main img {
