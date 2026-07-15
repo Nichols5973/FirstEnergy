@@ -1,272 +1,224 @@
-/* header and nav layout */
+/* FirstEnergy header — two-row layout: navy utility bar + white main menu */
+
 header .nav-wrapper {
-  background-color: var(--background-color);
   width: 100%;
-  z-index: 2;
-  position: fixed;
+  z-index: 20;
+  position: relative;
+  background-color: var(--background-color);
 }
 
 header nav {
   box-sizing: border-box;
-  display: grid;
-  grid-template:
-    'hamburger brand tools' var(--nav-height)
-    'sections sections sections' 1fr / auto 1fr auto;
-  align-items: center;
-  gap: 0 24px;
-  margin: auto;
-  max-width: 1248px;
-  height: var(--nav-height);
-  padding: 0 24px;
+  display: block;
+  margin: 0 auto;
   font-family: var(--body-font-family);
 }
 
-header nav[aria-expanded='true'] {
-  grid-template:
-    'hamburger brand' var(--nav-height)
-    'sections sections' 1fr
-    'tools tools' var(--nav-height) / auto 1fr;
-  overflow-y: auto;
-  min-height: 100dvh;
+header nav[aria-expanded] { display: block; }
+
+/* ---- Utility bar (row 1, navy) ---- */
+header nav .nav-utility {
+  background-color: var(--heading-color, rgb(30 66 124));
+  color: #fff;
 }
 
-@media (width >= 900px) {
-  header .nav-wrapper {
-    position: relative;
-  }
-
-  header nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 0 32px;
-    max-width: 1264px;
-    padding: 0 32px;
-  }
-
-  header nav[aria-expanded='true'] {
-    min-height: 0;
-    overflow: visible;
-  }
-}
-
-header nav p {
+header nav .nav-utility .default-content-wrapper,
+header nav .nav-utility {
   margin: 0;
-  line-height: 1;
 }
 
-header nav a:any-link {
-  color: currentcolor;
+header nav .nav-utility ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 24px;
+  max-width: 1400px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
 }
 
-/* hamburger */
-header nav .nav-hamburger {
-  grid-area: hamburger;
-  height: 22px;
+header nav .nav-utility a {
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+header nav .nav-utility a:hover { text-decoration: underline; }
+
+header nav .nav-utility a.nav-utility-cta {
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 4px;
+  padding: 8px 20px;
+  font-weight: 500;
+}
+
+header nav .nav-utility a.nav-utility-cta:hover {
+  background-color: rgb(255 255 255 / 12%);
+  text-decoration: none;
+}
+
+/* ---- Brand + main menu row (row 2, white) ---- */
+header nav {
+  background-color: #fff;
+  display: block;
+}
+
+/* Row 2: brand (logo) floats left, main menu fills the rest — one visual row */
+header nav .nav-brand {
+  float: left;
+  display: flex;
+  align-items: center;
+  min-height: 80px;
+  padding: 0 0 0 24px;
+}
+
+header nav .nav-brand p { margin: 0; }
+
+header nav .nav-brand img {
+  width: 167px;
+  height: auto;
+  display: block;
+}
+
+header nav .nav-main {
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 80px;
+  padding: 0 24px 0 0;
+  border-bottom: 1px solid #eee;
+}
+
+header nav::after { content: ''; display: table; clear: both; }
+
+header nav .nav-main ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+header nav .nav-main > .default-content-wrapper { width: 100%; display: flex; justify-content: flex-end; }
+
+header nav .nav-main .nav-menu-item { position: static; }
+
+header nav .nav-menu-trigger {
+  background: none;
+  border: none;
+  padding: 18px 0;
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  color: var(--link-color);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+header nav .nav-menu-trigger:hover { color: var(--link-hover-color); }
+
+/* Megamenu dropdown panels */
+header nav .nav-menu-item > ul {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: #fff;
+  box-shadow: 0 8px 16px rgb(0 0 0 / 12%);
+  border-top: 3px solid var(--heading-color, rgb(30 66 124));
+  list-style: none;
+  margin: 0;
+  padding: 24px 48px;
+  columns: 3;
+  column-gap: 40px;
+  z-index: 30;
+}
+
+header nav .nav-menu-item[aria-expanded="true"] > ul { display: block; }
+
+header nav .nav-menu-item > ul li {
+  display: list-item;
+  break-inside: avoid;
+  margin-bottom: 12px;
+}
+
+header nav .nav-menu-item > ul a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+header nav .nav-menu-item > ul a:hover {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+
+/* Search button */
+header nav .nav-search button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
   display: flex;
   align-items: center;
 }
 
-header nav .nav-hamburger button {
-  height: 22px;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  background-color: var(--background-color);
-  color: inherit;
-  overflow: initial;
-  text-overflow: initial;
-  white-space: initial;
-}
-
-header nav .nav-hamburger-icon,
-header nav .nav-hamburger-icon::before,
-header nav .nav-hamburger-icon::after {
-  box-sizing: border-box;
-  display: block;
-  position: relative;
+header nav .nav-search-icon {
   width: 20px;
+  height: 20px;
+  display: inline-block;
+  background: no-repeat center / contain;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%231e427c" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>');
 }
 
-header nav .nav-hamburger-icon::before,
-header nav .nav-hamburger-icon::after {
-  content: '';
-  position: absolute;
-  background: currentcolor;
-}
+/* Hamburger hidden on desktop */
+header nav .nav-hamburger { display: none; }
 
-header nav[aria-expanded='false'] .nav-hamburger-icon,
-header nav[aria-expanded='false'] .nav-hamburger-icon::before,
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  height: 2px;
-  border-radius: 2px;
-  background: currentcolor;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon::before {
-  top: -6px;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  top: 6px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon {
-  height: 22px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon::before,
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: 3px;
-  left: 1px;
-  transform: rotate(45deg);
-  transform-origin: 2px 1px;
-  width: 24px;
-  height: 2px;
-  border-radius: 2px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: unset;
-  bottom: 3px;
-  transform: rotate(-45deg);
-}
-
-@media (width >= 900px) {
+/* ---- Mobile ---- */
+@media (width < 900px) {
   header nav .nav-hamburger {
-    display: none;
-    visibility: hidden;
-  }
-}
-
-/* brand */
-header .nav-brand {
-  grid-area: brand;
-  flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
-  font-weight: 700;
-  line-height: 1;
-}
-
-header nav .nav-brand img {
-  width: 128px;
-  height: auto;
-}
-
-/* sections */
-header nav .nav-sections {
-  grid-area: sections;
-  flex: 1 1 auto;
-  display: none;
-  visibility: hidden;
-}
-
-header nav[aria-expanded='true'] .nav-sections {
-  display: block;
-  visibility: visible;
-  align-self: start;
-}
-
-header nav .nav-sections ul {
-  list-style: none;
-  padding-left: 0;
-  font-size: var(--body-font-size-s);
-}
-
-header nav .nav-sections ul > li {
-  font-weight: 500;
-}
-
-header nav .nav-sections ul > li > ul {
-  margin-top: 0;
-}
-
-header nav .nav-sections ul > li > ul > li {
-  font-weight: 400;
-}
-
-@media (width >= 900px) {
-  header nav .nav-sections {
     display: block;
-    visibility: visible;
-    white-space: nowrap;
+    position: absolute;
+    top: 12px;
+    right: 16px;
   }
 
-  header nav[aria-expanded='true'] .nav-sections {
-    align-self: unset;
-  }
-
-  header nav .nav-sections .nav-drop {
-    position: relative;
-    padding-right: 16px;
+  header nav .nav-hamburger button {
+    background: none;
+    border: none;
     cursor: pointer;
+    padding: 8px;
   }
 
-  header nav .nav-sections .nav-drop::after {
-    content: '';
-    display: inline-block;
-    position: absolute;
-    top: 0.5em;
-    right: 2px;
-    transform: rotate(135deg);
-    width: 6px;
-    height: 6px;
-    border: 2px solid currentcolor;
-    border-radius: 0 1px 0 0;
-    border-width: 2px 2px 0 0;
-  }
-
-  header nav .nav-sections .nav-drop[aria-expanded='true']::after {
-    top: unset;
-    bottom: 0.5em;
-    transform: rotate(315deg);
-  }
-
-  header nav .nav-sections ul {
-    display: flex;
-    gap: 24px;
-    margin: 0;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li {
-    flex: 0 1 auto;
-    position: relative;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li > ul {
-    display: none;
-    position: relative;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li[aria-expanded='true'] > ul {
+  header nav .nav-hamburger-icon,
+  header nav .nav-hamburger-icon::before,
+  header nav .nav-hamburger-icon::after {
     display: block;
-    position: absolute;
-    left: -24px;
-    width: 200px;
-    top: 150%;
-    padding: 16px;
-    background-color: var(--light-color);
-    white-space: initial;
+    width: 22px;
+    height: 2px;
+    background: var(--heading-color, rgb(30 66 124));
+    position: relative;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
+  header nav .nav-hamburger-icon::before,
+  header nav .nav-hamburger-icon::after {
     content: '';
     position: absolute;
-    top: -8px;
-    left: 16px;
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--light-color);
+    left: 0;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
-    padding: 8px 0;
-  }
-}
+  header nav .nav-hamburger-icon::before { top: -6px; }
+  header nav .nav-hamburger-icon::after { top: 6px; }
 
-/* tools */
-header nav .nav-tools {
-  grid-area: tools;
+  header nav .nav-main { margin-top: 0; flex-direction: column; align-items: stretch; }
+  header nav .nav-main > ul { flex-direction: column; align-items: stretch; gap: 0; width: 100%; }
+  header nav[aria-expanded="false"] .nav-main,
+  header nav[aria-expanded="false"] .nav-utility { display: none; }
+  header nav .nav-menu-item > ul { position: static; columns: 1; box-shadow: none; padding: 8px 16px; }
 }

@@ -1,0 +1,113 @@
+/* Block: cards-news -- Newsroom story list */
+
+.cards-news > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+@media (width >= 900px) {
+  .cards-news > ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Each card: horizontal layout image + content, with vertical dividers */
+.cards-news > ul > li {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  padding: 16px;
+  margin: 0;
+  border-left: 1px solid rgb(119 119 119);
+}
+
+.cards-news > ul > li:last-child {
+  border-right: 1px solid rgb(119 119 119);
+}
+
+@media (width < 900px) {
+  .cards-news > ul > li {
+    border-right: 1px solid rgb(119 119 119);
+    border-bottom: 1px solid rgb(119 119 119);
+  }
+
+  .cards-news > ul > li:first-child {
+    border-top: 1px solid rgb(119 119 119);
+  }
+}
+
+/* Thumbnail image */
+.cards-news .cards-news-card-image {
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.cards-news .cards-news-card-image img {
+  width: 176px;
+  height: 128px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Content column: date, title, teaser, topics stacked */
+.cards-news .cards-news-card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+}
+
+/* All body children reset default margins so gap controls spacing */
+.cards-news .cards-news-card-body > * {
+  margin: 0;
+  padding: 0;
+}
+
+/* Date eyebrow (first paragraph) */
+.cards-news .cards-news-card-body > p:first-child {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+  color: rgb(51 51 51);
+}
+
+/* Title link inside h3 */
+.cards-news .cards-news-card-body h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 27px;
+  font-weight: 700;
+}
+
+.cards-news .cards-news-card-body h3 a {
+  font-size: 18px;
+  line-height: 27px;
+  font-weight: 700;
+  color: var(--link-color);
+  text-decoration: underline;
+}
+
+.cards-news .cards-news-card-body h3 a:hover {
+  color: rgb(0 83 145);
+}
+
+/* Teaser paragraph */
+.cards-news .cards-news-card-body > p:not(:first-child) {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: var(--text-color);
+}
+
+/* Topics line (last paragraph): smaller / muted */
+.cards-news .cards-news-card-body > p:last-child {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+  color: rgb(51 51 51);
+}

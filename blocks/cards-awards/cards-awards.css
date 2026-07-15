@@ -1,0 +1,72 @@
+/* Block: cards-awards -- Awards and Recognition grid.
+   Values extracted from source computed styles:
+   - 4 columns on desktop (item width ~202px, ~30px column gap)
+   - captions: text-align center, 16px/24px, color rgb(25,25,25), margin 0 0 16px
+   - logos: displayed at natural size, centered, max height ~137px, max-width 100% */
+
+.cards-awards > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px 30px;
+}
+
+.cards-awards > ul > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cards-awards .cards-awards-card-image {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 137px;
+  margin-bottom: 24px;
+  line-height: 0;
+}
+
+.cards-awards .cards-awards-card-image picture {
+  display: inline-block;
+  line-height: 0;
+}
+
+.cards-awards .cards-awards-card-image img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 137px;
+  object-fit: contain;
+}
+
+.cards-awards .cards-awards-card-body {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-color);
+  text-align: center;
+}
+
+.cards-awards .cards-awards-card-body p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-color);
+}
+
+/* tablet: 2 columns */
+@media (width >= 600px) {
+  .cards-awards > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* desktop: 4 columns */
+@media (width >= 900px) {
+  .cards-awards > ul {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px 30px;
+  }
+}

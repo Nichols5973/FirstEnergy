@@ -1,0 +1,40 @@
+{
+  "variantName": "tabs-highlights",
+  "baseBlock": "tabs",
+  "version": "1.0.0",
+  "created": "2026-07-14T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.firstenergycorp.com/about/corporate-responsibility.html",
+    "originPage": "Corporate Responsibility (About Us subpage)",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "highlights",
+    "imagePattern": "noimg"
+  },
+  "contentPattern": {
+    "structure": "tab label + heading + paragraph + bullet list per panel",
+    "buttonCount": 0,
+    "imageCount": 0,
+    "tabCount": 5
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "themed highlight groupings",
+      "category-based content switchers",
+      "report highlights organized by pillar"
+    ],
+    "notSuitableFor": [
+      "media galleries",
+      "FAQ (use accordion)",
+      "single-section content"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/about/corporate-responsibility"],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-14T00:00:00.000Z"
+  }
+}

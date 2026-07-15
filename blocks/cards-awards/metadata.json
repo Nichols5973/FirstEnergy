@@ -1,0 +1,39 @@
+{
+  "variantName": "cards-awards",
+  "baseBlock": "cards",
+  "version": "1.0.0",
+  "created": "2026-07-14T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.firstenergycorp.com/about/corporate-responsibility.html",
+    "originPage": "Corporate Responsibility (About Us subpage)",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "awards",
+    "imagePattern": "icon"
+  },
+  "contentPattern": {
+    "structure": "small centered logo + short caption per item",
+    "buttonCount": 0,
+    "imageCount": 10
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "award/recognition logo grids",
+      "partner/certification logo walls",
+      "icon + short caption grids"
+    ],
+    "notSuitableFor": [
+      "cards needing large cover images",
+      "cards with titles and CTA buttons",
+      "news/article listings (use cards-news)"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/about/corporate-responsibility"],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-14T00:00:00.000Z"
+  }
+}

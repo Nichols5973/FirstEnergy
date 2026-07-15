@@ -1,0 +1,115 @@
+/* Block: tabs-highlights
+ * Design migrated from FirstEnergy "2024 Corporate Responsibility Highlights"
+ * (source: div.mainpar.parsys > div.tabcontainer2.section)
+ * All selectors scoped under .tabs-highlights
+ */
+
+/* ---- Tab list ---- */
+.tabs-highlights .tabs-highlights-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+
+/* ---- Tab (inactive/default) ---- */
+.tabs-highlights .tabs-highlights-tab {
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid rgb(119 119 119);
+  border-radius: 6px 6px 0 0;
+  padding: 8px 16px;
+  background-color: var(--background-color);
+  color: var(--link-color);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tabs-highlights .tabs-highlights-tab p {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+}
+
+/* ---- Tab hover (inactive) ---- */
+.tabs-highlights .tabs-highlights-tab:hover {
+  border-top: 1px solid var(--link-color);
+  border-right: 1px solid var(--link-color);
+  border-bottom: 2px solid var(--link-color);
+  border-left: 1px solid var(--link-color);
+}
+
+/* ---- Active tab ---- */
+.tabs-highlights .tabs-highlights-tab[aria-selected='true'] {
+  border-color: rgb(119 119 119);
+  border-bottom: 3px solid var(--link-color);
+  background-color: rgb(223 238 249);
+  color: var(--text-color);
+  cursor: default;
+}
+
+.tabs-highlights .tabs-highlights-tab[aria-selected='true']:hover {
+  border-top: 1px solid rgb(119 119 119);
+  border-right: 1px solid rgb(119 119 119);
+  border-left: 1px solid rgb(119 119 119);
+  border-bottom: 3px solid var(--link-color);
+}
+
+/* ---- Panel ---- */
+.tabs-highlights .tabs-highlights-panel {
+  margin: 0;
+  border-right: 1px solid rgb(119 119 119);
+  border-bottom: 1px solid rgb(119 119 119);
+  border-left: 1px solid rgb(119 119 119);
+  border-radius: 0 0 6px 6px;
+  padding: 24px;
+  background-color: transparent;
+  overflow: auto;
+}
+
+.tabs-highlights .tabs-highlights-panel[aria-hidden='true'] {
+  display: none;
+}
+
+/* ---- Panel content ---- */
+.tabs-highlights .tabs-highlights-panel h3 {
+  margin: 0;
+  color: var(--text-color);
+  font-family: var(--heading-font-family);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.tabs-highlights .tabs-highlights-panel p {
+  margin: 16px 0;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.tabs-highlights .tabs-highlights-panel ul {
+  margin: 0 0 16px 40px;
+  padding: 0;
+  list-style: disc;
+}
+
+.tabs-highlights .tabs-highlights-panel li {
+  margin: 0;
+  padding: 0 0 5px;
+  color: var(--text-color);
+  font-size: 14px;
+  line-height: 19px;
+}

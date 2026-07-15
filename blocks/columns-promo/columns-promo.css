@@ -1,0 +1,74 @@
+/* columns-promo — two-column report promo
+ * Source: firstenergycorp.com/about/corporate-responsibility.html
+ * Two medium-6 columns (~50/50) with a 15px gutter each side.
+ * Each column: centered linked cover image, centered blue underlined caption below.
+ * Decorated DOM: .columns-promo > div (row) > div (cell) > p>a>picture + p>a
+ */
+
+.columns-promo {
+  color: var(--text-color);
+}
+
+/* row: stack on mobile, side-by-side on desktop */
+.columns-promo > div {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* each cell (column) */
+.columns-promo > div > div {
+  text-align: center;
+}
+
+/* image paragraph — centered, spacing below image */
+.columns-promo > div > div > p {
+  margin: 0 0 16px;
+  text-align: center;
+}
+
+/* the linked cover image fills the column width */
+.columns-promo > div > div > p a {
+  display: inline-block;
+  width: 100%;
+}
+
+.columns-promo picture {
+  display: block;
+}
+
+.columns-promo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* caption link below the image */
+.columns-promo > div > div > p:last-child {
+  margin: 0 0 16px;
+}
+
+.columns-promo > div > div > p a:not(:has(picture)) {
+  color: var(--link-color);
+  font-size: var(--body-font-size-m);
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration: underline;
+}
+
+.columns-promo > div > div > p a:not(:has(picture)):hover {
+  color: var(--link-hover-color);
+}
+
+@media (width >= 900px) {
+  .columns-promo > div {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 30px;
+  }
+
+  .columns-promo > div > div {
+    flex: 1;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "variantName": "columns-promo",
+  "baseBlock": "columns",
+  "version": "1.0.0",
+  "created": "2026-07-14T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.firstenergycorp.com/about/corporate-responsibility.html",
+    "originPage": "Corporate Responsibility (About Us subpage)",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "report-promo",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "2 columns + linked image + linked caption",
+    "buttonCount": 0,
+    "imageCount": 2
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "two-up promo blocks with linked images and captions",
+      "report/resource download promos",
+      "side-by-side call-out cards"
+    ],
+    "notSuitableFor": [
+      "single column content",
+      "comparison tables",
+      "interactive components"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/about/corporate-responsibility"],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-14T00:00:00.000Z"
+  }
+}
